@@ -23,7 +23,9 @@ import pymongo
 import pprint
 import datetime
 client = pymongo.MongoClient('mongodb://ykliu:<PASSWORD>@dbtest1-shard-00-00-lhy5s.mongodb.net:27017,dbtest1-shard-00-01-lhy5s.mongodb.net:27017,dbtest1-shard-00-02-lhy5s.mongodb.net:27017/test?ssl=true&replicaSet=dbtest1-shard-0&authSource=admin')
-
+```
+remember to change `<PASSWORD>` **including the bra-kets** to your password
+```
 
 db = client.test_database
 collection = db.test_collection
