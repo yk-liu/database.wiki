@@ -128,6 +128,9 @@ print(result.deleted_count)
 ```
 ## add new fields
 **see [here](https://docs.mongodb.com/manual/tutorial/update-documents/#write-op-update)** for a comprehensive tutorial.
+And I quote from <https://docs.mongodb.com/manual/tutorial/update-documents/#write-op-updatemany>
+> uses the $currentDate operator to update the value of the lastModified field to the current date. If lastModified field does not exist, $currentDate will create the field. See $currentDate for details.
+
 
 Below I showed an example to manipulating documents in MongoDB,
 *added a new field 'status' to all (condition = {}) and set value to 'working'*
