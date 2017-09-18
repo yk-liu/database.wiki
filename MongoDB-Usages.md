@@ -104,3 +104,80 @@ Also it supports [Regular expression](https://en.wikipedia.org/wiki/Regular_expr
 |$mod|mod|{'age': {'$mod': [5, 0]}}|mod(age,5)=0|
 |$text|text search|{'$text': {'$search': 'Mike'}}|text includes string 'Mike'|
 |$where|advanced search|{'$where': 'obj.fans_count == obj.follows_count'}|fans number = follows_count|
+
+## count 
+```python
+count1 = collection.find().count()
+count2 = collection.find({'age': 20}).count()
+print(count1,count2)
+```
+
+## sort
+```python
+results = collection.find().sort('name', pymongo.ASCENDING)
+print([result['name'] for result in results])
+```
+
+## delete
+```python
+result = collection.delete_one({'name': 'Kevin'})
+print(result)
+print(result.deleted_count)
+result = collection.delete_many({'age': {'$lt': 25}})
+print(result.deleted_count)
+```
+## add new fields
+**see [here](https://docs.mongodb.com/manual/tutorial/update-documents/#write-op-update)** for a comprehensive tutorial.
+
+Below I showed an example to manipulating documents in MongoDB,
+*added a new field 'status' to all (condition = {}) and set value to 'working'*
+```python
+import pymongo
+import pprint
+import datetime
+client = pymongo.MongoClient('mongodb://ykliu:ykliudb@dbtest1-shard-00-00-lhy5s.mongodb.net:27017,dbtest1-shard-00-01-lhy5s.mongodb.net:27017,dbtest1-shard-00-02-lhy5s.mongodb.net:27017/test?ssl=true&replicaSet=dbtest1-shard-0&authSource=admin')
+
+
+db = client.test_database
+collection = db.test_collection
+
+post = {"author": "yk-liu",
+       "text": "My first blog post!",
+        "tags": ["mongodb", "python", "pymongo","test"],
+        "date": datetime.datetime.utcnow()}
+posts = db.posts
+post_id = posts.insert_one(post).inserted_id
+print(post_id)
+
+pprint.pprint(posts.find({"author": "ykliu"}))
+pprint.pprint(posts.find_one({"author": "Hancock"}))
+pprint.pprint(posts.find_one({"author": "ykliu"}))
+
+posts.delete_many({"author": "ykliu"})
+pprint.pprint(posts.find_one({"author": "ykliu"}))
+
+item = db.posts.find({"author":'ykliu'})
+for i in item:
+    pprint.pprint(i)
+# here update is used to add a new field 'status' to all (condition = {}) and set value to 'working' 
+result = db.posts.update_many({},{"$set":{"status":'working'}})
+pprint.pprint(result.matched_count)
+pprint.pprint(result.modified_count)
+# db.posts.update({"_id" :ObjectId("4e93037bbf6f1dd3a0a9541a") },{$set : {"new_field":1}})
+item = db.posts.find({})
+for i in item:
+    pprint.pprint(i)
+
+pprint.pprint(db.posts.find_one({"author": "yk-liu"}))
+```
+
+## other methods
+```python
+find_one_and_delete()、find_one_and_replace()、find_one_and_update()
+```
+reference: 
+
+[1]<https://zhuanlan.zhihu.com/p/29435868?>
+
+[2]<http://api.mongodb.com/python/current/api/pymongo/collection.html#pymongo.collection.Collection.insert_one>
+
