@@ -36,15 +36,71 @@ post = {"author": "ykliu",
         "date": datetime.datetime.utcnow()}
 posts = db.posts
 post_id = posts.insert_one(post).inserted_id
+print(post_id)
 pprint.pprint(posts.find_one({"author": "ykliu"}))
 pprint.pprint(posts.find_one({"author": "Hancock"}))
 ```
 Result:
 ```python
-{'_id': ObjectId('59c012cb890517359c63b4e3'),
- 'author': 'ykliu',
- 'date': datetime.datetime(2017, 9, 18, 18, 39, 7, 97000),
- 'tags': ['mongodb', 'python', 'pymongo'],
+59c03cc889051737a8508521
+{'_id': ObjectId('59c03cc889051737a8508521'),
+ 'author': 'yk-liu',
+ 'date': datetime.datetime(2017, 9, 18, 21, 38, 16, 356000),
+ 'tags': ['mongodb', 'python', 'pymongo', 'test'],
  'text': 'My first blog post!'}
 None
 ```
+
+# more usages
+## insert_one & insert_many
+insert is not recommended
+```python
+result = collection.insert_one(student)
+print(result)
+print(result.inserted_id)
+# result returns <object> adress
+# result id returns id
+result = collection.insert_many([student1, student2])
+print(result)
+print(result.inserted_ids)
+```
+
+## find_one and find
+**there is no find_many()**
+```python
+result = collection.find_one({'name': 'Mike'})
+print(type(result))
+# return a dictionary
+print(result)
+```
+```python
+results = collection.find({'age': 20})
+print(results)
+for result in results:
+    print(result)
+```
+> <pymongo.cursor.Cursor object at 0x1032d5128>
+
+> returns a Cursor, which is actually a generator, with next() methods. to learn more, check [Wikipedia](https://en.wikipedia.org/wiki/Lazy_evaluation). This prevents loading all the data into memory using "call-by-need" strategy.
+
+### advanced search
+|symbol|meaning|example|
+|--|:--:|--|
+|$lt|smaller than|{'age': {'$lt': 20}}|
+|$gt|greater than|{'age': {'$gt': 20}}|
+|$lte|smaller than or equal to|{'age': {'$lte': 20}}|
+|$gte|greater than or equal to|{'age': {'$gte': 20}}|
+|$ne|not equal to|{'age': {'$ne': 20}}|
+|$in|in set|{'age': {'$in': [20, 23]}}|
+|$nin|not in set|{'age': {'$nin': [20, 23]}}|
+
+Also it supports [Regular expression](https://en.wikipedia.org/wiki/Regular_expression)
+
+|symbol|meaning|example|-|
+|-|-|-|-|
+|$regex|Regular expression|{'name': {'$regex': '^M.*'}}|name starts with 'M' |
+|$exists|if property exist|{'name': {'$exists': True}}|property 'name' exists|
+|$type|type|{'age': {'$type': 'int'}}|type(age)==int|
+|$mod|mod|{'age': {'$mod': [5, 0]}}|mod(age,5)=0|
+|$text|text search|{'$text': {'$search': 'Mike'}}|text includes string 'Mike'|
+|$where|advanced search|{'$where': 'obj.fans_count == obj.follows_count'}|fans number = follows_count|
