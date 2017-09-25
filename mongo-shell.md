@@ -10,7 +10,17 @@ in powershell,type
 cd "C:\Program Files\MongoDB\Server\3.4"
 ./bin/mongo
 ```
-you should see
+Or you can add it to your PATH variable sing
+```
+$env:PATH += ";C:\Program Files\MongoDB\Server\3.4\bin"
+```
+And type 
+```
+mongo
+```
+Wherever you are.
+ 
+You should see
 ```
 MongoDB shell version v3.4.9
 connecting to: mongodb://127.0.0.1:27017
@@ -24,6 +34,8 @@ And you can connect to your server using
 ```
 mongo -u <user> -p <pass> --host <host> --port 28015
 ```
+
+#
 
 
 
