@@ -1,4 +1,5 @@
-What is an XML Element?
+# What is an XML Element?
+
 An XML element is everything from (including) the element's start tag to (including) the element's end tag.
 
 ```
@@ -34,3 +35,10 @@ In the example above:
 `<bookstore>` and `<book>` have element contents, because they contain elements.
 
 `<book>` has an attribute (category="children").
+
+
+> from <https://www.w3schools.com/xml/xml_elements.asp>
+
+# How to read from XML
+
+> from <http://infohost.nmt.edu/tcc/help/pubs/pylxml/web/reading.html>
