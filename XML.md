@@ -41,4 +41,6 @@ In the example above:
 
 # How to read from XML
 
+To iterate the whole tree to a certain level, a generator is provided by the `lxml` package with detailed [examples](http://lxml.de/api.html#iteration)
+
 > from <http://infohost.nmt.edu/tcc/help/pubs/pylxml/web/reading.html>
