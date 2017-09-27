@@ -5,4 +5,4 @@
 * [Mongo shell](https://github.com/yk-liu/database/wiki/mongo-shell)
 * [Pymongo usages](https://github.com/yk-liu/database/wiki/MongoDB-Usages)
 # Journal
-* [Current feelings]()
+* [Current feelings](https://github.com/yk-liu/database/wiki/Current-feelings)
