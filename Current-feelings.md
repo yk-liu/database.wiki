@@ -13,3 +13,4 @@ After having painfully read the source code of `pymatgen-db`, which is, to be fa
 Well, `pymongo` is a well [document](https://api.mongodb.com/python/current/tutorial.html)ed package with [instructions](https://docs.mongodb.com/manual/applications/data-models/) on how to design your data pattern.
 
 Combine the xml reader `xml.etree.elementtree` [package](https://docs.python.org/2/library/xml.etree.elementtree.html), with help from [stack overflow](https://stackoverflow.com/questions/15666169/python-pymongo-how-to-insert-a-new-field-on-an-existing-document-in-mongo-fro) about updating documents, I should be able to write my own code, which hopefully is batter than `pymatgen-db`
+
