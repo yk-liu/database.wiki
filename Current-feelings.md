@@ -32,3 +32,61 @@ Combine the xml reader `xml.etree.elementtree` [package](https://docs.python.org
         elem.clear()
         return Incar(params)
 ```
+
+# First code
+[Here](https://stackoverflow.com/questions/16547643/convert-a-list-of-delimited-strings-to-a-tree-nested-dict-using-python) is the inspiration of my first version of reading from a xml file which is a basically a tree.
+
+My version version of code
+```python
+s = \
+    """
+    <modeling>
+     <incar>
+      <i name = "aihd"> 
+      </i>
+     </incar>
+     <kpoints>
+      <generation>
+       <vvv>
+        <v>
+        </v>
+       </vvv>
+      </generation>
+      <varray>
+       <v>
+       </v>
+      </varray>
+     </kpoints>
+    </modeling>
+    """
+
+from lxml import etree
+
+doc = etree.fromstring(s)
+
+
+def get_stru(set):
+    t = {}
+    for child in set.iterchildren():
+        print(child.tag)
+        t.setdefault(child.tag, {})
+        d = t
+        print(d)
+        if child.tag not in ("v", "i", "r"):
+            d = d[child.tag]
+            t[child.tag] = get_stru(child)
+        else:
+            print("you should assign value like the following")
+            if child.tag == "i":
+                t[child.attrib.get('name')] = "tagv"
+            if child.tag == "v":
+                t[child.tag] = "v"
+
+    return t
+
+
+print(get_stru(doc))
+
+```
+
+
