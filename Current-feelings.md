@@ -1,3 +1,7 @@
+# menu
+* [Pre-writing-my-own-code time](https://github.com/yk-liu/database/wiki/Current-feelings#pre-writing-my-own-code-time)
+* [First code](https://github.com/yk-liu/database/wiki/Current-feelings#First-code)
+
 # Pre-writing-my-own-code time
 The package `pymatgen` is not mainly designed for processing data despite its minor capability to do so. It's main purpose is to generate a run.
 
